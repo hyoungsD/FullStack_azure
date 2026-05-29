@@ -1,0 +1,28 @@
+#1. api 앱 구성
+#1.1 [설정] 섹션의 [환경 변수]-[앱 설정] 링크
+
+#1.2 [애플리케이션 설정 추가/편집]
+#이름: StorageConnectionString
+#값: 스토리지 계정 연결 문자열
+
+#2. web 앱 구성
+#2.1 [설정] 섹션의 [환경 변수]-[앱 설정] 링크
+
+#2.2 [애플리케이션 설정 추가/편집]
+#이름: ApiUrl
+#값: api 앱의 URL
+
+#3. api 앱 코드 배포
+az login
+
+az webapp deployment source config-zip --resource-group rg-paaslab --src api.zip --name api[SUFFIX]
+az webapp deployment source config-zip --resource-group rg-paaslab-khy --src api.zip --name apikhy
+
+#4. api 앱 동작 테스트
+https://apikhy.azurewebsites.net/
+
+#5. web 앱 코드 배포
+az webapp deployment source config-zip --resource-group rg-paaslab --src web.zip --name web[SUFFIX]
+az webapp deployment source config-zip --resource-group rg-paaslab-khy --src web.zip --name webkhy
+
+#6. web 앱 동작 테스트
