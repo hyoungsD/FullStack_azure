@@ -1,0 +1,46 @@
+#0. sudo 없이 도커 사용
+sudo usermod -aG docker tony
+sudo -su tony
+sudo chmod 666 /var/run/docker.sock
+ 
+
+#1. 이미지 검색
+# 도커 허브에 등록된 리포지토리 검색
+# 공식 리포지토리 네임스페이스는 생략 가능
+# docker search [options] 검색어 : --limit 5 : 5개만 출력
+docker search --limit 5  mysql
+docker search --limit 5  wordpress
+docker search --limit 5 nginx
+
+
+#2. 이미지 내려 받기
+# docker image pull  /  docker pull
+# docker image pull 옵션 리포지토리:태그 
+##Docker Hub 레지스트리에서 ASP.NET Sample 앱 이미지 검색
+
+# mcr.microsoft.com/dotnet/samples: 리포지토리, aspnetapp: 버전
+docker image pull mcr.microsoft.com/dotnet/samples:aspnetapp
+
+docker pull mcr.microsoft.com/azuredocs/aci-helloworld
+# Error response from daemon: no matching manifest for linux/arm64/v8 in the manifest list entries: no match for platform in manifest: not found
+# 플랫폼이 달라서 에러가 나니까 명시적으로 플랫폼을 지정(이미지 가져올 수 있지만 플랫폼이 다르니 실행은 불가)
+# --platform linux/amd64
+docker pull --help
+docker pull --platform linux/amd64 mcr.microsoft.com/azuredocs/aci-helloworld
+
+
+#3. 이미지 목록 확인
+# docker image ls 옵션 리포지토리:태그
+docker image ls
+docker images
+
+
+#4. 이미지에 태그(새로운 이름) 추가
+# docker image tag
+# 도커 이미지의 버전은 이미지 ID
+# 이미지 ID에 붙이는 별명(쉬운 식별)
+# 태그 하나 당 이미지 하나
+# docker image 원본이미지:태그 새이미지:태그
+docker image tag mcr.microsoft.com/azuredocs/aci-helloworld hello.docker/aci-helloworld:latest
+docker tag mcr.microsoft.com/dotnet/samples:aspnetapp hello.docker/samples
+
