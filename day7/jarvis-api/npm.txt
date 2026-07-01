@@ -1,0 +1,6 @@
+ps -ef | grep server.js
+
+
+kill -9 6669
+
+

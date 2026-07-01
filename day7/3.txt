@@ -24,8 +24,8 @@ node server.js &
 [jarvis-api]
 - Dockerfile, .dockerignore 파일 추가
 - 도커 이미지 빌드: docker build -t jarvis-server .
-- 컨테이너 실행
-docker run -p 3000:3000 -e AZURE_OPENAI_ENDPOINT="https://{url}/" -e AZURE_OPENAI_KEY="{key}" jarvis-server
+- 컨테이너 실행(-e로 환경변수 전달)
+docker run -p 3000:3000 -e AZURE_OPENAI_ENDPOINT="https://{URL}.services.ai.azure.com/" -e AZURE_OPENAI_KEY="{KEY}" jarvis-server
 
 [jarvis-web]
 - Dockerfile, .dockerignore 파일 추가

@@ -2,11 +2,11 @@
 [기본 사항]
 - 리소스 그룹: rg-devaisolutions-[SUFFIX]
 - 이름: aif-nambuwebdev-[SUFFIX]
-- 지역: Korea Central
+- 지역: (US) East US 2
 - 기본 프로젝트 이름: proj-aidev-default
 
-2. 모델 배포
-[검색]-[모델]: 검색: gpt-4.1
+2. 모델 배포(Microsoft Foundry)
+[검색]-[모델]: 검색: gpt-5.4-mini  /  o4-mini
 [배포]-[사용자 지정 설정]
 - 배포 이름: jarvis
 - 분당 토큰 속도 제한: 70000

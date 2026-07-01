@@ -45,7 +45,7 @@ const server = http.createServer(async (req, res) => {
         try {
             console.log("== Chat Completions Sample ==");
 
-            const client = new OpenAIClient(endpoint, new AzureKeyCredential(azureApiKey));
+            const client = new OpenAIClient(endpoint, new AzureKeyCredential(azureApiKey), {apiVersion: "2024-12-01-preview"});
             const deploymentId = "jarvis";
             
             const result = await client.getChatCompletions(deploymentId, [
